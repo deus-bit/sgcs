@@ -70,3 +70,19 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d8e0e9; overf
 .member-list li { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 8px 0; }
 .notice { color: #165751; }
 .table-scroll { overflow-x: auto; }
+
+.routine-day { min-width: 0; margin: 0; padding: 16px; border: 1px solid #d8e0e9; border-radius: 10px; }
+.routine-day legend { padding: 0 6px; font-weight: 700; }
+.exercise-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-block: 14px;
+  border-bottom: 1px solid #d8e0e9;
+}
+.exercise-name, .exercise-fields button { grid-column: 1 / -1; }
+.exercise-fields button { justify-self: start; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.routine-day .form-actions { margin-top: 14px; }
+.routine-name { margin: 0; font-size: 1.25rem; font-weight: 700; }
+button:disabled { opacity: .65; cursor: wait; }

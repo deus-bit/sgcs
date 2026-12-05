@@ -3,7 +3,8 @@
 import { redirect } from 'next/navigation';
 import { requireUser } from '../../../lib/auth';
 import { getDb } from '../../../lib/db';
-import { isId, recordPeriod } from '../../../lib/subscriptions';
+import { isId } from '../../../lib/ids';
+import { recordPeriod } from '../../../lib/subscriptions';
 
 const management = '/administracion/suscripciones';
 

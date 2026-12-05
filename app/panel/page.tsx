@@ -26,6 +26,7 @@ export default async function Panel() {
           <dd>{user.role === 'administrador' ? 'Administrador' : 'Socio'}</dd>
         </dl>
         {user.role === 'administrador' && <Link href="/administracion">Ver socios</Link>}
+        {user.role === 'socio' && <Link href="/rutinas">Consultar mi rutina</Link>}
       </section>
       {user.role === 'socio' && (
         <section className="card membership">

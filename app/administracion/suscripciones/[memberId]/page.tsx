@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireUser } from '../../../../lib/auth';
 import { getDb } from '../../../../lib/db';
-import { formatDate, isId, listPeriods, listPlans } from '../../../../lib/subscriptions';
+import { isId } from '../../../../lib/ids';
+import { formatDate, listPeriods, listPlans } from '../../../../lib/subscriptions';
 import { savePeriod } from '../actions';
 
 const notices = {

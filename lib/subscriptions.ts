@@ -25,11 +25,6 @@ export function formatDate(value: string) {
   return date.format(new Date(value + 'T00:00:00Z'));
 }
 
-export function isId(value: unknown): value is string {
-  return typeof value === 'string' && /^[1-9]\d{0,18}$/.test(value)
-    && BigInt(value) <= BigInt('9223372036854775807');
-}
-
 export async function listPlans(gymId: string) {
   const { rows } = await getDb().query<Plan>(
     'SELECT id, name, duration_days, price FROM plans WHERE gym_id = $1 ORDER BY name, id',

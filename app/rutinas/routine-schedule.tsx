@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import type { RoutineDay } from '../../lib/routines';
 
-export default function RoutineSchedule({ days }: { days: RoutineDay[] }) {
+export default function RoutineSchedule({ days, canTrain = false }: { days: RoutineDay[]; canTrain?: boolean }) {
   return days.map((day) => (
     <section key={day.id} className="card">
       <h2>{day.title}</h2>
@@ -22,6 +23,7 @@ export default function RoutineSchedule({ days }: { days: RoutineDay[] }) {
           </tbody>
         </table>
       </div>
+      {canTrain && <p><Link href={'/entrenamientos/' + day.id}>Registrar entrenamiento</Link></p>}
     </section>
   ));
 }

@@ -86,3 +86,17 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d8e0e9; overf
 .routine-day .form-actions { margin-top: 14px; }
 .routine-name { margin: 0; font-size: 1.25rem; font-weight: 700; }
 button:disabled { opacity: .65; cursor: wait; }
+.workout-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.workout-exercise > p { margin-top: 0; }
+.workout-detail { margin-top: 24px; }
+.workout-label { display: block; }
+@media (max-width: 440px) {
+  .workout-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .workout-row button { grid-column: 1 / -1; justify-self: start; }
+}

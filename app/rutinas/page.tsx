@@ -15,10 +15,11 @@ export default async function MyRoutine() {
         <Link href="/panel">Volver al panel</Link>
       </header>
       <h1>Mi rutina</h1>
+      <p><Link href="/entrenamientos/historial">Ver historial de entrenamientos</Link></p>
       {routine ? (
         <div className="section-stack">
           <p className="routine-name">{routine.name}</p>
-          <RoutineSchedule days={days} />
+          <RoutineSchedule days={days} canTrain />
         </div>
       ) : <div className="card">Todavía no tenés una rutina asignada.</div>}
     </main>

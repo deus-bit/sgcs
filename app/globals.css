@@ -96,6 +96,9 @@ button:disabled { opacity: .65; cursor: wait; }
 .workout-exercise > p { margin-top: 0; }
 .workout-detail { margin-top: 24px; }
 .workout-label { display: block; }
+.admin-nav { margin-bottom: 16px; column-gap: 18px; }
+.account-form p { margin: 0; }
+.account-form button { justify-self: start; }
 @media (max-width: 440px) {
   .workout-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .workout-row button { grid-column: 1 / -1; justify-self: start; }

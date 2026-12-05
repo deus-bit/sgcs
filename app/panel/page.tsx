@@ -25,7 +25,7 @@ export default async function Panel() {
           <dt>Rol</dt>
           <dd>{user.role === 'administrador' ? 'Administrador' : 'Socio'}</dd>
         </dl>
-        {user.role === 'administrador' && <Link href="/administracion">Ver socios</Link>}
+        {user.role === 'administrador' && <Link href="/administracion">Gestionar usuarios</Link>}
         {user.role === 'socio' && <Link href="/rutinas">Consultar mi rutina</Link>}
       </section>
       {user.role === 'socio' && (

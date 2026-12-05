@@ -25,8 +25,8 @@ export default async function MemberSubscription({
   const { memberId } = await params;
   if (!isId(memberId)) notFound();
 
-  const { rows: [member] } = await getDb().query<{ name: string; email: string }>(
-    "SELECT name, email FROM users WHERE gym_id = $1 AND id = $2 AND role = 'socio'",
+  const { rows: [member] } = await getDb().query<{ name: string; email: string; is_active: boolean }>(
+    "SELECT name, email, is_active FROM users WHERE gym_id = $1 AND id = $2 AND role = 'socio'",
     [admin.gym_id, memberId],
   );
   if (!member) notFound();
@@ -48,8 +48,9 @@ export default async function MemberSubscription({
       <section className="card">
         <h1>{member.name}</h1>
         <p>{member.email}</p>
+        {!member.is_active && <p>Cuenta desactivada. El historial sigue disponible.</p>}
         {notice && <p role="status" className={saved ? 'notice' : 'error'}>{notice}</p>}
-        {(!latest || latest.status === 'Vencida') && (
+        {member.is_active && (!latest || latest.status === 'Vencida') && (
           plans.length ? (
             <form action={savePeriod} className="login-form subscription-form">
               <input type="hidden" name="memberId" value={memberId} />
@@ -68,7 +69,7 @@ export default async function MemberSubscription({
             </form>
           ) : <p>Creá un plan antes de asignar una suscripción.</p>
         )}
-        {latest && (
+        {member.is_active && latest && (
           <form action={savePeriod} className="subscription-form">
             <input type="hidden" name="memberId" value={memberId} />
             <input type="hidden" name="previousId" value={latest.id} />

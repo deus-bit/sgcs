@@ -31,7 +31,7 @@ export default async function Subscriptions({
     <main className="workspace">
       <header className="topbar">
         <p className="brand">SGCS</p>
-        <Link href="/administracion">Volver a socios</Link>
+        <Link href="/administracion">Volver a administración</Link>
       </header>
       <h1>Planes y suscripciones</h1>
       <div className="section-stack">

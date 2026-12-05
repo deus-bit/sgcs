@@ -92,7 +92,8 @@ export async function assignRoutine(gymId: string, routineId: string, memberId: 
      SELECT u.gym_id, u.id, r.id, $4
        FROM users u
        JOIN routines r ON r.gym_id = u.gym_id AND r.id = $2
-      WHERE u.gym_id = $1 AND u.id = $3 AND u.role = 'socio'
+      WHERE u.gym_id = $1 AND u.id = $3 AND u.role = 'socio' AND u.is_active
+        FOR SHARE OF u
      ON CONFLICT (gym_id, member_id) DO UPDATE
         SET routine_id = EXCLUDED.routine_id, assigned_by = EXCLUDED.assigned_by,
             assigned_at = CASE WHEN routine_assignments.routine_id = EXCLUDED.routine_id

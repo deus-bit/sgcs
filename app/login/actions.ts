@@ -19,13 +19,13 @@ export async function login(formData: FormData) {
   }
 
   const { rows: [user] } = await getDb().query<{ id: string; password_hash: string }>(
-    'SELECT id, password_hash FROM users WHERE email = $1',
+    'SELECT id, password_hash FROM users WHERE email = $1 AND is_active',
     [normalizedEmail],
   );
   const validPassword = await verifyPassword(password, user?.password_hash ?? dummyHash);
   if (!user || !validPassword) redirect(invalidLogin);
 
-  await createSession(user.id);
+  if (!(await createSession(user.id, normalizedEmail, user.password_hash))) redirect(invalidLogin);
   redirect('/panel');
 }
 

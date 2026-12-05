@@ -65,7 +65,7 @@ export async function recordPeriod(input: RecordPeriodInput) {
     await client.query('BEGIN');
     // Serializa las asignaciones y renovaciones de este socio.
     const member = await client.query(
-      "SELECT id FROM users WHERE gym_id = $1 AND id = $2 AND role = 'socio' FOR UPDATE",
+      "SELECT id FROM users WHERE gym_id = $1 AND id = $2 AND role = 'socio' AND is_active FOR UPDATE",
       [gymId, memberId],
     );
     if (!member.rowCount) return 'no-disponible';

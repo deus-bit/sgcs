@@ -22,8 +22,8 @@ export default async function RoutineDetails({
 
   const [days, { rows: members }, { estado }] = await Promise.all([
     listRoutineDays(admin.gym_id, routine.id),
-    getDb().query<{ id: string; name: string; email: string; routine_id: string | null }>(
-      `SELECT u.id, u.name, u.email, a.routine_id
+    getDb().query<{ id: string; name: string; email: string; is_active: boolean; routine_id: string | null }>(
+      `SELECT u.id, u.name, u.email, u.is_active, a.routine_id
          FROM users u
          LEFT JOIN routine_assignments a ON a.gym_id = u.gym_id AND a.member_id = u.id
         WHERE u.gym_id = $1 AND u.role = 'socio' ORDER BY u.name, u.id`,
@@ -32,6 +32,7 @@ export default async function RoutineDetails({
     searchParams,
   ]);
   const assigned = members.filter((member) => member.routine_id === routine.id);
+  const available = members.filter((member) => member.is_active);
 
   return (
     <main className="workspace">
@@ -46,14 +47,14 @@ export default async function RoutineDetails({
           {estado === 'creada' && <p role="status" className="notice">Rutina creada.</p>}
           {estado === 'asignada' && <p role="status" className="notice">Rutina asignada.</p>}
           {estado === 'no-disponible' && <p role="alert" className="error">El socio seleccionado no está disponible.</p>}
-          {members.length ? (
+          {available.length ? (
             <form action={saveAssignment} className="login-form subscription-form">
               <input name="routineId" type="hidden" value={routine.id} />
               <label>
                 Socio
                 <select name="memberId" defaultValue="" required>
                   <option value="" disabled>Elegí un socio</option>
-                  {members.map((member) => (
+                  {available.map((member) => (
                     <option key={member.id} value={member.id}>{member.name} · {member.email}</option>
                   ))}
                 </select>
@@ -61,7 +62,7 @@ export default async function RoutineDetails({
               <p>Si el socio ya tiene una rutina, esta pasa a ser su rutina actual.</p>
               <button type="submit">Asignar rutina</button>
             </form>
-          ) : <p>Todavía no hay socios registrados.</p>}
+          ) : <p>No hay socios con una cuenta activa.</p>}
           {assigned.length > 0 && (
             <>
               <h3>Socios con esta rutina</h3>

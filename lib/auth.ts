@@ -21,18 +21,22 @@ function tokenHash(token: string) {
   return createHash('sha256').update(token).digest('hex');
 }
 
-export async function createSession(userId: string) {
+export async function createSession(userId: string, email: string, passwordHash: string) {
   const token = randomBytes(32).toString('base64url');
   const expires = new Date(Date.now() + sessionSeconds * 1000);
   const jar = await cookies();
   const previous = jar.get(sessionCookie)?.value;
-  await getDb().query(
-    `WITH removed AS (
-       DELETE FROM sessions WHERE expires_at <= now() OR token_hash = $1
+  const { rowCount } = await getDb().query(
+    `WITH account AS MATERIALIZED (
+       SELECT id FROM users WHERE id = $2 AND is_active AND email = $4 AND password_hash = $5 FOR SHARE
+     ), removed AS (
+       DELETE FROM sessions WHERE EXISTS (SELECT 1 FROM account) AND (expires_at <= now() OR token_hash = $1)
      )
-     INSERT INTO sessions (token_hash, user_id, expires_at) VALUES ($2, $3, $4)`,
-    [previous ? tokenHash(previous) : null, tokenHash(token), userId, expires],
+     INSERT INTO sessions (token_hash, user_id, expires_at)
+     SELECT $3, id, $6 FROM account`,
+    [previous ? tokenHash(previous) : null, userId, tokenHash(token), email, passwordHash, expires],
   );
+  if (!rowCount) return false;
   jar.set(sessionCookie, token, {
     httpOnly: true,
     sameSite: 'lax',
@@ -40,6 +44,7 @@ export async function createSession(userId: string) {
     path: '/',
     expires,
   });
+  return true;
 }
 
 export async function clearSession() {
@@ -60,7 +65,7 @@ export async function getSessionUser() {
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        JOIN gyms g ON g.id = u.gym_id
-      WHERE s.token_hash = $1 AND s.expires_at > now()`,
+      WHERE s.token_hash = $1 AND s.expires_at > now() AND u.is_active`,
     [tokenHash(token)],
   );
   return rows[0] ?? null;

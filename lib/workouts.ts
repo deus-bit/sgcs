@@ -19,9 +19,9 @@ type WorkoutSummary = {
 const timeZone = process.env.SGCS_TIME_ZONE ?? 'America/La_Paz';
 
 export function workoutStatus(progress: ExerciseProgress[]) {
-  const target = progress.reduce((total, exercise) => total + exercise.target, 0);
-  const logged = progress.reduce((total, exercise) => total + exercise.logged, 0);
-  return target > 0 && logged >= target ? 'Completado' : 'En progreso';
+  const completed = progress.length > 0 &&
+    progress.every(({ target, logged }) => logged >= target);
+  return completed ? 'Completado' : 'En progreso';
 }
 
 export async function getTodayWorkout(gymId: string, memberId: string, dayId: string) {

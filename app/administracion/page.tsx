@@ -18,6 +18,7 @@ export default async function Administration() {
       <section className="card">
         <h1>Socios</h1>
         <p>{admin.gym_name}</p>
+        <p><Link href="/administracion/suscripciones">Gestionar planes y suscripciones</Link></p>
         {members.length > 0 ? (
           <table>
             <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th></tr></thead>

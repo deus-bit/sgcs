@@ -31,14 +31,14 @@ h1 { margin: .2em 0 .7em; line-height: 1.2; }
 .login-form { display: grid; gap: 16px; }
 label { display: grid; gap: 5px; font-weight: 600; }
 
-input, button {
+input, button, select {
   font: inherit;
   padding: 10px 13px;
   border: 1px solid #8290a1;
   border-radius: 8px;
 }
 
-input { min-width: 0; width: 100%; }
+input, select { min-width: 0; width: 100%; background: #fff; color: inherit; }
 
 button {
   background: #165751;
@@ -58,3 +58,15 @@ dt { font-weight: 650; }
 dd { margin: 0 0 10px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d8e0e9; overflow-wrap: anywhere; }
+
+.section-stack, .field-grid { display: grid; gap: 16px; }
+.field-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); margin-top: 24px; }
+.field-grid h3, .field-grid p, .field-grid button { grid-column: 1 / -1; margin: 0; }
+.field-grid button, .subscription-form button { justify-self: start; }
+.card h2 { margin: 0 0 12px; }
+.subscription-form { margin: 0 0 20px; }
+.membership { margin-top: 16px; }
+.member-list { padding: 0; list-style: none; margin: 0; }
+.member-list li { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 8px 0; }
+.notice { color: #165751; }
+.table-scroll { overflow-x: auto; }

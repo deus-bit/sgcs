@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import { requireUser } from '../../lib/auth';
+import { formatDate, listPeriods } from '../../lib/subscriptions';
 import { logout } from '../login/actions';
 
 export default async function Panel() {
   const user = await requireUser();
+  const periods = user.role === 'socio' ? await listPeriods(user.gym_id, user.id) : [];
+  const latest = periods[0];
+  const current = periods.find((period) => period.status === 'Vigente') ?? latest;
 
   return (
     <main className="workspace">
@@ -23,6 +27,25 @@ export default async function Panel() {
         </dl>
         {user.role === 'administrador' && <Link href="/administracion">Ver socios</Link>}
       </section>
+      {user.role === 'socio' && (
+        <section className="card membership">
+          <h2>Mi suscripción</h2>
+          {current ? (
+            <dl>
+              <dt>Plan</dt><dd>{current.plan_name}</dd>
+              <dt>Estado</dt><dd>{current.status}</dd>
+              <dt>Inicio</dt><dd><time dateTime={current.starts_on}>{formatDate(current.starts_on)}</time></dd>
+              <dt>Vencimiento</dt><dd><time dateTime={current.ends_on}>{formatDate(current.ends_on)}</time></dd>
+              {latest.id !== current.id && (
+                <>
+                  <dt>Renovaciones registradas hasta</dt>
+                  <dd><time dateTime={latest.ends_on}>{formatDate(latest.ends_on)}</time></dd>
+                </>
+              )}
+            </dl>
+          ) : <p>Todavía no tenés una suscripción asignada.</p>}
+        </section>
+      )}
     </main>
   );
 }

@@ -6,6 +6,7 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-sgcs}:${POSTGRES_PASSWORD:-sgcs_local}@db:5432/${POSTGRES_DB:-sgcs}
+      SESSION_COOKIE_SECURE: 'false'
     ports:
       - '127.0.0.1:3000:3000'
 
